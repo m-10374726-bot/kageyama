@@ -1,0 +1,81 @@
+/* Minimal scale widget - only +/- buttons visible */
+.site-scale-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 64px;
+  z-index: 9999;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  animation: slideInUp 0.36s ease-out;
+  background: rgba(200,182,193,0.08); /* subtle mauve */
+  padding: 8px 10px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(200,182,193,0.22);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-scale-widget .scale-btn {
+  background: transparent;
+  border: 1px solid rgba(200,182,193,0.5);
+  color: #281E48; /* dark text to match theme */
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.18s ease, background 0.18s ease;
+  background: rgba(255,255,255,0.02);
+}
+
+.site-scale-widget .scale-btn:hover {
+  background: rgba(200,182,193,0.12);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.site-scale-widget .scale-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Percentage label - hidden by default, shown on hover */
+.site-scale-widget .scale-label {
+  color: #281E48;
+  font-size: 13px;
+  min-width: 46px;
+  text-align: center;
+  opacity: 1;
+  font-weight: 700;
+}
+
+/* Hide range input and presets completely */
+.site-scale-widget .scale-range,
+.site-scale-widget .scale-presets {
+  display: none !important;
+}
+
+/* Print: hide widget */
+@media print {
+  .site-scale-widget {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-scale-widget { right: 50%; transform: translateX(50%); bottom: 18px; }
+}
